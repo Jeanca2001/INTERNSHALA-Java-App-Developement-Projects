@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Cake // Parent Class
+abstract class MenuItem // Parent Class
 {
 	String name;
 	float price;
@@ -15,13 +15,22 @@ class Cake // Parent Class
 	{	this.name = newName;	}
 	public void setPrice(float newPrice)
 	{	this.price = newPrice;	}
+
+	
+		abstract void display(); 
+	}
+
+
+class Cake extends MenuItem // Child Class Changed was Pastry extends to Cake 
+{
+	@Override
 	void display()
 	{
 		System.out.println(name +" : " +'\u20B9'+ " " +price+ " per pound");
 	}
 }
 
-class Pastry extends Cake // Child Class
+class Pastry extends MenuItem // Added to the code 
 {
 	@Override
 	void display()
