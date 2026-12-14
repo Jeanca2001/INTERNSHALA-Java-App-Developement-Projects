@@ -171,8 +171,23 @@ public class Bakery // Bakery Class
 			}
 			System.out.print("Enter item number (0 to finish): ");
 			choice = input.nextInt();
-		}
-		System.out.println("You ordered " + order.size() + " item(s).");
-		input.close();
-	}
-}
+			}
+			// Print the receipt (written with AI help)
+			System.out.println();
+			System.out.println("----------- RECEIPT -----------");
+			float total = 0; // running total of the order
+
+			// List each ordered item and add up the prices
+			for (MenuItem item : order)
+			{
+			System.out.println(item.getName() + " : $" + item.getPrice());
+			total += item.getPrice();
+			}
+
+			System.out.println("-------------------------------");
+			System.out.println("Total: $" + total);
+			System.out.println("Thank you for your order!");
+
+			input.close();
+		} // closes main
+	  } // closes Bakery
