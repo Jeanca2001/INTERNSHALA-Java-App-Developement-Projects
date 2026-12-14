@@ -26,7 +26,7 @@ class Cake extends MenuItem // Child Class Changed was Pastry extends to Cake
 	@Override
 	void display()
 	{
-		System.out.println(name +" : " +'\u20B9'+ " " +price+ " per pound");
+		System.out.println(name + " : $" + price + " per pound");
 	}
 }
 
@@ -35,7 +35,16 @@ class Pastry extends MenuItem // Added to the code
 	@Override
 	void display()
 	{
-		System.out.println(name +" : " +'\u20B9'+ " " +price+ " per piece");
+		System.out.println(name + " : $" + price + " per piece");
+	}
+}
+
+class Drink extends MenuItem // Class for drinks
+{
+	@Override
+	void display()
+	{
+		System.out.println(name + " : $" + price + " per cup");
 	}
 }
 
@@ -51,13 +60,24 @@ public class Bakery // Bakery Class
 	
 		// Getter & Setter
 		cake1.setName("Chocolate Brownie");
-		cake1.setPrice(250f);
+		cake1.setPrice(40f);
 		cake2.setName("Chocolate Maple");
-		cake2.setPrice(300f);
+		cake2.setPrice(50f);
 		pastry1.setName("Black Forest");
-		pastry1.setPrice(35f);
+		pastry1.setPrice(10f);
 		pastry2.setName("Choco Truffle");
-		pastry2.setPrice(40f);
+		pastry2.setPrice(12f);
+		
+		Drink drink1 = new Drink(); // create two drink objects
+		Drink drink2 = new Drink();
+		drink1.setName("Coffee");
+		drink1.setPrice(5f);
+		drink2.setName("Hot Chocolate");
+		drink2.setPrice(4f);
+
+		List<Drink> drinksList = new ArrayList<Drink>();
+		drinksList.add(drink1);
+		drinksList.add(drink2);
 	
 		/* ArrayList for `Cakes` & `Pastries` */
 		List<Cake> cakesList = new ArrayList<Cake>();
@@ -86,6 +106,14 @@ public class Bakery // Bakery Class
 		pastry2.display();*/
 	
 		for (Pastry object : pastriesList)
+		{
+			object.display();
+		}
+		
+		System.out.println();
+		System.out.println("Drinks");
+		System.out.println("------------------------------------");
+		for (Drink object : drinksList)
 		{
 			object.display();
 		}
