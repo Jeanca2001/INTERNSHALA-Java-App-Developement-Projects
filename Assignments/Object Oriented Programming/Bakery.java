@@ -68,7 +68,21 @@ public class Bakery // Bakery Class
 		pastry2.setName("Choco Truffle");
 		pastry2.setPrice(12f);
 		
-		Drink drink1 = new Drink(); // create two drink objects
+		Cake cake3 = new Cake();
+		cake3.setName("Red Velvet");
+		cake3.setPrice(45f);
+		Cake cake4 = new Cake();
+		cake4.setName("Carrot Cake");
+		cake4.setPrice(35f);
+		
+		Pastry pastry3 = new Pastry();
+		pastry3.setName("Butterscotch");
+		pastry3.setPrice(11f);
+		Pastry pastry4 = new Pastry();
+		pastry4.setName("Pineapple");
+		pastry4.setPrice(9f);
+		
+		Drink drink1 = new Drink(); // Drinks Menu: 2 Drinks 
 		Drink drink2 = new Drink();
 		drink1.setName("Coffee");
 		drink1.setPrice(5f);
@@ -83,11 +97,15 @@ public class Bakery // Bakery Class
 		List<Cake> cakesList = new ArrayList<Cake>();
 		cakesList.add(cake1);
 		cakesList.add(cake2);
+		cakesList.add(cake3);
+		cakesList.add(cake4);
 		List<Pastry> pastriesList = new ArrayList<Pastry>();
 		pastriesList.add(pastry1);
 		pastriesList.add(pastry2);
+		pastriesList.add(pastry3);
+		pastriesList.add(pastry4);
 	
-		System.out.println("        Today's Special Menu        ");
+		System.out.println("        JC's Special Menu         ");
 		System.out.println("------------------------------------");
 		System.out.println();
 		System.out.println("Special Cakes                       ");
