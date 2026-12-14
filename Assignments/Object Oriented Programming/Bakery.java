@@ -135,5 +135,44 @@ public class Bakery // Bakery Class
 		{
 			object.display();
 		}
+		
+		// Ordering system, combine cakes, pastries, and drinks in one list
+		List<MenuItem> allItems = new ArrayList<MenuItem>();
+		allItems.addAll(cakesList);
+		allItems.addAll(pastriesList);
+		allItems.addAll(drinksList);
+
+		// Show the menu so the customer can choose 
+		System.out.println();
+		System.out.println("Place Your Order");
+		System.out.println("------------------------------------");
+		for (int i = 0; i < allItems.size(); i++)
+		{
+			System.out.println((i + 1) + ". " + allItems.get(i).getName());
+		}
+
+		Scanner input = new Scanner(System.in);
+		List<MenuItem> order = new ArrayList<MenuItem>();
+
+		System.out.print("Enter item number (0 to finish): ");
+		int choice = input.nextInt();
+		while (choice != 0)//Keeps track until the customer enters 0 
+		{
+			// Checks that the number is on the menu 
+			if (choice >= 1 && choice <= allItems.size())
+			{
+				MenuItem item = allItems.get(choice - 1);
+				order.add(item);
+				System.out.println(item.getName() + " added.");
+			}
+			else
+			{
+				System.out.println("That number is not on the menu.");
+			}
+			System.out.print("Enter item number (0 to finish): ");
+			choice = input.nextInt();
+		}
+		System.out.println("You ordered " + order.size() + " item(s).");
+		input.close();
 	}
 }
