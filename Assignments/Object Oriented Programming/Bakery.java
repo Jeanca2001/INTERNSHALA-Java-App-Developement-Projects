@@ -50,6 +50,19 @@ class Drink extends MenuItem // Class for drinks
 
 public class Bakery // Bakery Class
 {
+	// Asks until the customer types a whole number 
+	public static int readChoice(Scanner input)
+	{
+		System.out.print("Enter item number (0 to finish): ");
+		while (!input.hasNextInt())
+		{
+			System.out.println("Please type a number.");
+			input.next(); // throw away what was typed
+			System.out.print("Enter item number (0 to finish): ");
+		}
+		return input.nextInt();
+	}
+	
 	public static void main(String[] args)
 	{
 		/* `Cake` & `Pastry` Object creation */
@@ -154,9 +167,8 @@ public class Bakery // Bakery Class
 		Scanner input = new Scanner(System.in);
 		List<MenuItem> order = new ArrayList<MenuItem>();
 
-		System.out.print("Enter item number (0 to finish): ");
-		int choice = input.nextInt();
-		while (choice != 0)//Keeps track until the customer enters 0 
+		int choice = readChoice(input);
+		while (choice != 0)// stops when there is a 0 input
 		{
 			// Checks that the number is on the menu 
 			if (choice >= 1 && choice <= allItems.size())
@@ -169,10 +181,10 @@ public class Bakery // Bakery Class
 			{
 				System.out.println("That number is not on the menu.");
 			}
-			System.out.print("Enter item number (0 to finish): ");
-			choice = input.nextInt();
+			
+			choice = readChoice(input); // Gets next item, rejects non-numbers values
 			}
-			// Print the receipt (written with AI help)
+			// Print the receipt for the customer 
 			System.out.println();
 			System.out.println("----------- RECEIPT -----------");
 			float total = 0; // running total of the order
